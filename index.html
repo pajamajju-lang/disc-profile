@@ -429,61 +429,21 @@ function showResult(answers, isSample) {
     </dl>
   </section>
   <section class="panel">
-    <h2>나의 커뮤니케이션 스타일</h2>
-    <p class="note">그래프 Ⅲ에서 높게 나온 요인(${code.split("").join(", ")})을 기준으로 정리했습니다. 여러 요인이 높으면 상황에 따라 섞여 나타납니다.</p>
-    <div class="comm">
-      ${code.split("").map(k => `<article class="commcard" style="--k:var(${COLOR[k]})">
-        <h3><span class="chip bg-${k}">${k}</span> ${COMM[k].style}</h3>
-        <dl>
-          <dt>말할 때</dt><dd>${COMM[k].speak}</dd>
-          <dt>들을 때</dt><dd>${COMM[k].listen}</dd>
-          <dt>갈등 상황</dt><dd>${COMM[k].conflict}</dd>
-          <dt>스트레스 상황</dt><dd>${COMM[k].stress}</dd>
-          <dt>더 잘 소통하려면</dt><dd>${COMM[k].grow}</dd>
-        </dl>
-      </article>`).join("")}
-    </div>
-    <h3>상대 유형별로 소통하는 법</h3>
-    <div class="tablewrap"><table class="howto">
-      <thead><tr><th>상대 유형</th><th>소통 스타일</th><th>이렇게 대화하세요</th><th>중요하게 여기는 것</th></tr></thead>
-      <tbody>${KEYS.map(k => `<tr><td class="k" style="color:var(${COLOR[k]})">${k}</td><td>${COMM[k].style}</td><td>${INFO[k].jobs}</td><td>${COMM[k].keys.join(" · ")}</td></tr>`).join("")}</tbody>
+    <h2>유형별 집계표</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>그래프Ⅰ<br>최고치</th><th></th><th>그래프Ⅱ<br>최소치</th><th></th><th>그래프Ⅲ<br>차이</th></tr></thead>
+      <tbody>
+        ${KEYS.map(k => `<tr><td class="k" style="color:var(${COLOR[k]})">${k}</td><td>${r.most[k]}</td><td class="muted">−</td><td>${r.least[k]}</td><td class="muted">=</td><td><b>${sign(r.diff[k])}</b></td></tr>`).join("")}
+        <tr><td class="k muted">N</td><td>${r.most.N}</td><td class="muted">−</td><td>${r.least.N}</td><td class="muted">=</td><td class="muted" style="font-family:var(--font-body);font-size:.8rem">계산하지 않음</td></tr>
+        <tr><th>합계</th><th>28</th><th></th><th>28</th><th></th><th></th></tr>
+      </tbody>
     </table></div>
-  </section>
-  <div class="two">
-    <section class="panel">
-      <h2>유형별 집계표</h2>
-      <div class="tablewrap"><table>
-        <thead><tr><th></th><th>그래프Ⅰ<br>최고치</th><th></th><th>그래프Ⅱ<br>최소치</th><th></th><th>그래프Ⅲ<br>차이</th></tr></thead>
-        <tbody>
-          ${KEYS.map(k => `<tr><td class="k" style="color:var(${COLOR[k]})">${k}</td><td>${r.most[k]}</td><td class="muted">−</td><td>${r.least[k]}</td><td class="muted">=</td><td><b>${sign(r.diff[k])}</b></td></tr>`).join("")}
-          <tr><td class="k muted">N</td><td>${r.most.N}</td><td class="muted">−</td><td>${r.least.N}</td><td class="muted">=</td><td class="muted" style="font-family:var(--font-body);font-size:.8rem">계산하지 않음</td></tr>
-          <tr><th>합계</th><th>28</th><th></th><th>28</th><th></th><th></th></tr>
-        </tbody>
-      </table></div>
-      <h3>결과 제출용 요약</h3>
-      <textarea id="copybox" class="copybox" readonly>${summary}</textarea>
-      <div class="actions">
-        <button class="btn" id="copyBtn" type="button">요약 복사</button>
-        ${isSample ? `<button class="btn ghost" id="backBtn" type="button">진단하러 가기</button>` : `<button class="btn ghost" id="editBtn" type="button">답 고치기</button><button class="btn ghost" id="homeBtn" type="button">처음 화면</button>`}
-      </div>
-      <p class="note" id="copyMsg" aria-live="polite">DISC는 좋고 나쁨이 아니라 행동 경향을 보여 줍니다.</p>
-    </section>
-    <section class="panel">
-      <h2>요인별 해설 <span class="note">그래프 Ⅲ 기준</span></h2>
-      <div class="desc">
-        ${order.map(k => `<article class="${g3[k].seg >= 5 ? "high" : ""}">
-          <h3 style="color:var(${COLOR[k]})">${k} ${INFO[k].name} <span class="note">구분 ${g3[k].seg}${g3[k].seg >= 5 ? " · 높음" : g3[k].seg <= 3 ? " · 낮음" : " · 중간"}</span></h3>
-          <p>${INFO[k].core}</p>
-          <dl><dt>강점</dt><dd>${INFO[k].str}</dd><dt>주의할 점</dt><dd>${INFO[k].care}</dd><dt>잘 맞는 업무 환경</dt><dd>${INFO[k].env}</dd><dt>잘 맞는 직무 예</dt><dd>${INFO[k].career}</dd></dl>
-        </article>`).join("")}
-      </div>
-    </section>
-  </div>`;
+    <div class="actions">
+      ${isSample ? `<button class="btn ghost" id="backBtn" type="button">진단하러 가기</button>` : `<button class="btn ghost" id="editBtn" type="button">답 고치기</button><button class="btn ghost" id="homeBtn" type="button">처음 화면</button>`}
+    </div>
+    <p class="note">DISC는 좋고 나쁨이 아니라 행동 경향을 보여 줍니다.</p>
+  </section>`;
   show("result");
-  $("copyBtn").onclick = () => {
-    navigator.clipboard.writeText(summary).then(() => { $("copyMsg").textContent = "복사했어요. 제출할 곳에 붙여 넣으세요."; })
-      .catch(() => { const b = $("copybox"); b.focus(); b.select(); $("copyMsg").textContent = "자동 복사가 안 돼요. 선택된 글을 직접 복사해 주세요."; });
-  };
   if (isSample) $("backBtn").onclick = () => { refreshIntro(); show("intro"); };
   else { $("editBtn").onclick = () => { state.cur = 0; showQuiz(); }; $("homeBtn").onclick = () => { refreshIntro(); show("intro"); }; }
 }
