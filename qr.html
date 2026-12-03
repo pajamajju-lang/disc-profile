@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퍼스널 프로파일 진단 QR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500&display=swap">
+<style>
+  body { margin: 0; background: #fff; color: #1b2230; font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; display: grid; place-items: center; min-height: 100vh; padding: 24px; box-sizing: border-box; }
+  .sheet { text-align: center; display: grid; gap: 18px; justify-items: center; }
+  .letters { display: flex; gap: 8px; }
+  .letters span { width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-family: "Do Hyeon", sans-serif; font-size: 1.6rem; }
+  h1 { font-family: "Do Hyeon", sans-serif; font-weight: 400; font-size: 2.4rem; margin: 0; }
+  #qr { padding: 16px; border: 2px solid #34405a; border-radius: 12px; }
+  #qr img, #qr canvas { display: block; width: 320px; height: 320px; max-width: 80vw; max-height: 80vw; }
+  .url { font-size: 1rem; color: #5b6576; word-break: break-all; }
+  p { margin: 0; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="letters"><span style="background:#c4423a">D</span><span style="background:#c98a0c">i</span><span style="background:#34875a">S</span><span style="background:#2c69ad">C</span></div>
+  <h1>퍼스널 프로파일 진단</h1>
+  <p>휴대폰 카메라로 QR을 비추면 진단 페이지가 열립니다.</p>
+  <div id="qr"></div>
+  <div class="url" id="url"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const target = new URL("./", location.href).href;
+  document.getElementById("url").textContent = target;
+  new QRCode(document.getElementById("qr"), { text: target, width: 640, height: 640, correctLevel: QRCode.CorrectLevel.M });
+</script>
+</body>
+</html>
