@@ -104,6 +104,11 @@ td.k { font-family: var(--font-display); font-size: 1.15rem; }
 .desc dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .9rem; }
 .desc dt { color: var(--muted); } .desc dd { margin: 0; }
 .note { font-size: .8rem; color: var(--muted); }
+.brief { border-left: 5px solid var(--ink); }
+.brief dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+.brief dt { color: var(--muted); font-size: .88rem; white-space: nowrap; padding-top: 1px; }
+.brief dd { margin: 0; }
+@media (max-width: 440px) { .brief dl { grid-template-columns: 1fr; gap: 2px; } .brief dd { margin-bottom: 8px; } }
 .comm { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
 .commcard { border: 1px solid var(--line); border-top: 4px solid var(--k); border-radius: 8px; padding: 14px; display: grid; gap: 8px; min-width: 0; }
 .commcard h3 { display: flex; align-items: center; gap: 8px; }
@@ -412,6 +417,17 @@ function showResult(answers, isSample) {
     <p class="note">그래프 Ⅰ은 최고로 고른 수, Ⅱ는 최소로 고른 수, Ⅲ은 그 차이(최고 − 최소)입니다. 회색 띠(4구분)보다 위에 있는 요인이 두드러진 행동 경향이며, 해석은 보통 그래프 Ⅲ을 기준으로 합니다. 점에 마우스를 올리면 점수와 강도가 보여요.</p>
   </section>
   <div class="graphs">${["g1","g2","g3"].map(g => graphCard(g, r.out[g])).join("")}</div>
+  <section class="panel brief">
+    <h2>한눈에 보는 해석</h2>
+    <dl>
+      <dt>나의 유형</dt><dd><b>${code}</b> · ${code.split("").map(k => INFO[k].name).join(" + ")}</dd>
+      <dt>이런 사람</dt><dd>${INFO[code[0]].core}${code.length > 1 ? ` 여기에 ${INFO[code[1]].name}의 ${INFO[code[1]].str.split(", ").slice(0, 2).join("·")}이 함께 드러납니다.` : ""}</dd>
+      <dt>강점</dt><dd>${[...new Set(code.split("").flatMap(k => INFO[k].str.split(", ").slice(0, 3)))].join(", ")}</dd>
+      <dt>주의할 점</dt><dd>${INFO[code[0]].care}</dd>
+      <dt>소통 팁</dt><dd>${COMM[code[0]].grow}</dd>
+      <dt>덜 드러나는 면</dt><dd>${INFO[order[3]].name}(${order[3]}) 성향이 가장 낮게 나왔어요. 함께 일할 때 ${COMM[order[3]].keys.join(", ")}처럼 ${INFO[order[3]].name}이 중요하게 여기는 부분을 더 의식해 보세요.</dd>
+    </dl>
+  </section>
   <section class="panel">
     <h2>나의 커뮤니케이션 스타일</h2>
     <p class="note">그래프 Ⅲ에서 높게 나온 요인(${code.split("").join(", ")})을 기준으로 정리했습니다. 여러 요인이 높으면 상황에 따라 섞여 나타납니다.</p>
